@@ -11,9 +11,12 @@
         "usernamePrefix": "darkotest",
         "passwordPrefix": "darkotest"
     },
-
     "invalidUser": {
         "username": "invalidUser",
         "password": "invalidPassword"
+    },
+    "validUser": {
+        "username": "darkotestjdry7582",
+        "password": "darkotestpcro3204"
     }
 }

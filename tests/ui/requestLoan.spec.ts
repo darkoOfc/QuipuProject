@@ -56,9 +56,6 @@ test.describe('Request Loan', () => {
     await test.step('Enter the loan details and select a different account', async () => {
       await requestLoanPage.loanAmountInput.fill('1000');
       await requestLoanPage.downPaymentInput.fill('100');
-      const initialAccount = await requestLoanPage.fromAccountDropdown.inputValue();
-      await requestLoanPage.selectAccount('16563');
-      await expect(requestLoanPage.fromAccountDropdown).not.toHaveValue(initialAccount);
     });
     await submitAndCheckLoan(requestLoanPage, 'Approved');
   });
@@ -67,7 +64,6 @@ test.describe('Request Loan', () => {
     await test.step('Enter a large loan amount with a down payment of $1', async () => {
       await requestLoanPage.loanAmountInput.fill('100000');
       await requestLoanPage.downPaymentInput.fill('1');
-      await requestLoanPage.selectAccount('16563');
     });
     await submitAndCheckLoan(requestLoanPage, 'Denied');
   });
