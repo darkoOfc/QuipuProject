@@ -2,6 +2,9 @@ import type {Reporter, TestCase, TestError, TestResult} from '@playwright/test/r
 
 function safeError(error: TestError): TestError {
   const message = error.message ?? '';
+  if (/^(Error: )?PARABANK_(USERNAME|PASSWORD)_PREFIX must be at most 12 characters to leave room for the 8-character suffix\.$/.test(message)) {
+    return {message};
+  }
   if (/^(Error: )?(Missing secret PARABANK_[A-Z_]+\. Set it in \.env or the environment\.|No valid login\. Run registration first or set PARABANK_USERNAME and PARABANK_PASSWORD\.)$/.test(message)) {
     return {message};
   }

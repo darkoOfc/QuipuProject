@@ -33,7 +33,7 @@ For a fresh checkout, copy [.env.example](.env.example) to `.env` in the reposit
 
 | Test | Required settings |
 | --- | --- |
-| Registration | Fill in the ten registration fields in `.env`, including the two prefixes. |
+| Registration | Fill in the ten registration fields in `.env`. Each prefix must be 1–12 characters. The generator adds eight characters to fit ParaBank's 20-character limit. |
 | UI loans | Use the login saved by registration, or set both `PARABANK_USERNAME` and `PARABANK_PASSWORD` to override it. |
 | API loan | Supply `PARABANK_CUSTOMER_ID` and `PARABANK_FROM_ACCOUNT_ID` for an authorized demo account. |
 
@@ -41,28 +41,25 @@ The local `.env` and `test_data/users.json` files contain plaintext secrets. Git
 
 ### Run registration and loan tests
 
-On the first run, or if ParaBank has reset its demo data, run [registration](tests/ui/registration.spec.ts) first. After the welcome screen appears, the test saves only the generated username and password under `validUser` in `test_data/users.json`. Leave both login overrides blank to use that account.
+Leave both login overrides blank to use a newly registered account. Run the full suite with the following commands.
 
 ```sh
-npx playwright test tests/ui/registration.spec.ts
-```
-
-Once registration passes, run the three UI loan tests and the API test together.
-
-```sh
-npx playwright test tests/ui/requestLoan.spec.ts tests/api
+npx playwright test
 npx playwright show-report
 ```
+
+[Registration](tests/ui/registration.spec.ts) saves the generated username and password under `validUser` in `test_data/users.json` after the welcome screen appears. The UI loan tests wait for registration to pass and then use that login. If registration fails, Playwright skips those tests. The API test runs independently.
 
 The HTML report covers the most recent run. The default reporters hide form values, raw loan results and detailed failures. Keep debug logs, traces, recordings and any reports created with other reporters private.
 
 | Task | Command |
 | --- | --- |
-| Run all five tests with an existing valid login | `npx playwright test` |
-| Watch the UI loan tests in Chromium | `npx playwright test tests/ui/requestLoan.spec.ts --headed` |
+| Register a new customer and save the login | `npx playwright test tests/ui/registration.spec.ts` |
+| Reuse the saved login for UI loans without registering again | `npx playwright test tests/ui/requestLoan.spec.ts --no-deps` |
+| Watch registration and UI loan tests in Chromium | `npx playwright test tests/ui/requestLoan.spec.ts --headed` |
 | Run the API test independently | `npx playwright test tests/api` |
 
-Local tests can run in parallel. A full run can start the loan tests before registration finishes, so use the separate registration command above when the saved login is stale.
+When both login overrides are set, UI loan tests use them directly. Running the full suite still exercises registration, but the overrides take precedence over the saved login.
 
 ## Reported defects
 

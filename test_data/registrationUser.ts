@@ -6,6 +6,15 @@ import {secret} from './secrets.js';
 type Login = {username: string; password: string};
 const loginFile = join(__dirname, 'users.json');
 
+// ParaBank stores usernames and passwords in VARCHAR(20) columns.
+function credentialPrefix(name: 'PARABANK_USERNAME_PREFIX' | 'PARABANK_PASSWORD_PREFIX') {
+  const prefix = secret(name);
+  if (prefix.length > 12) {
+    throw new Error(`${name} must be at most 12 characters to leave room for the 8-character suffix.`);
+  }
+  return prefix;
+}
+
 function randomSuffix() {
   const letters = 'abcdefghijklmnopqrstuvwxyz';
   const randomLetters = Array.from({length: 4}, () => letters[randomInt(letters.length)]).join('');
@@ -22,8 +31,8 @@ export function createRegistrationUser() {
     zipCode: secret('PARABANK_ZIP_CODE'),
     phone: secret('PARABANK_PHONE'),
     ssn: secret('PARABANK_SSN'),
-    username: secret('PARABANK_USERNAME_PREFIX') + randomSuffix(),
-    password: secret('PARABANK_PASSWORD_PREFIX') + randomBytes(12).toString('base64url'),
+    username: credentialPrefix('PARABANK_USERNAME_PREFIX') + randomSuffix(),
+    password: credentialPrefix('PARABANK_PASSWORD_PREFIX') + randomBytes(6).toString('base64url'),
   };
 }
 

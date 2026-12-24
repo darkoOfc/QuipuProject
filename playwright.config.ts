@@ -35,7 +35,19 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'registration',
+      testMatch: '**/ui/registration.spec.ts',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'api',
+      testMatch: '**/api/**/*.spec.ts',
+    },
+    {
       name: 'chromium',
+      testMatch: '**/ui/**/*.spec.ts',
+      testIgnore: '**/ui/registration.spec.ts',
+      dependencies: process.env.PARABANK_USERNAME || process.env.PARABANK_PASSWORD ? [] : ['registration'],
       use: { ...devices['Desktop Chrome'] },
     },
 

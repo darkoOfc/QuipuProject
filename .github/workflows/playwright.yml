@@ -45,4 +45,4 @@ jobs:
       env:
         PARABANK_CUSTOMER_ID: ${{ secrets.PARABANK_CUSTOMER_ID }}
         PARABANK_FROM_ACCOUNT_ID: ${{ secrets.PARABANK_FROM_ACCOUNT_ID }}
-      run: npx playwright test tests/ui/requestLoan.spec.ts tests/api
+      run: npx playwright test tests/ui/requestLoan.spec.ts tests/api --no-deps
