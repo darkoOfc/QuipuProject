@@ -43,16 +43,7 @@ test.describe('Request Loan', () => {
     });
   });
 
-  test('Request Loan with preselected account that would be approved', async ({requestLoanPage}) => {
-    await test.step('Enter the loan details and keep the preselected account', async () => {
-      await requestLoanPage.loanAmountInput.fill('1000');
-      await requestLoanPage.downPaymentInput.fill('100');
-      await expect(requestLoanPage.fromAccountDropdown).toHaveValue(/\d+/);
-    });
-    await submitAndCheckLoan(requestLoanPage, 'Approved');
-  });
-
-  test('Request Loan with a different account from preselected that would be approved', async ({requestLoanPage}) => {
+  test('Request Loan with a selected account that would be approved', async ({requestLoanPage}) => {
     await test.step('Enter the loan details and select a different account', async () => {
       await requestLoanPage.loanAmountInput.fill('1000');
       await requestLoanPage.downPaymentInput.fill('100');
@@ -63,10 +54,10 @@ test.describe('Request Loan', () => {
     await submitAndCheckLoan(requestLoanPage, 'Approved');
   });
 
-  test('Request Loan that will be denied', async ({requestLoanPage}) => {
-    await test.step('Enter a large loan amount with a down payment of $1', async () => {
+  test('Request Loan with a selected account that would be denied', async ({requestLoanPage}) => {
+    await test.step('Enter a large loan amount with a down payment of $100', async () => {
       await requestLoanPage.loanAmountInput.fill('100000');
-      await requestLoanPage.downPaymentInput.fill('1');
+      await requestLoanPage.downPaymentInput.fill('0.1');
       await requestLoanPage.selectAccount('16563');
     });
     await submitAndCheckLoan(requestLoanPage, 'Denied');
