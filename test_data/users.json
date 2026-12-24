@@ -1,4 +1,17 @@
 {
+    "registeredUser": {
+        "firstName": "Darko",
+        "lastName": "Test",
+        "address": "123 Test Street",
+        "city": "Testville",
+        "state": "TS",
+        "zipCode": "12345",
+        "phone": "123-456-7890",
+        "ssn": "123-45-6789",
+        "usernamePrefix": "darkotest",
+        "passwordPrefix": "darkotest"
+    },
+
     "invalidUser": {
         "username": "invalidUser",
         "password": "invalidPassword"
