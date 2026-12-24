@@ -6,3 +6,11 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Local secrets, generated credentials and raw evidence
+.env
+.env.*
+!.env.example
+/test_data/users.json
+/test_data/users.json.*.tmp
+/bug_reports/*.mp4

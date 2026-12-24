@@ -1,14 +1,11 @@
 import {test, expect} from '../../fixtures/base.fixture.js';
 import type {RequestLoanPage} from '../../pages/requestLoanPage.js';
-import users from '../../test_data/users.json';
+import {getValidUser} from '../../test_data/registrationUser.js';
 
 async function submitAndCheckLoan(requestLoanPage: RequestLoanPage, expectedStatus: 'Approved' | 'Denied') {
-  const message = await test.step('Submit the loan request and capture the full result', async () => {
+  const message = await test.step('Submit the loan request', async () => {
     await requestLoanPage.applyButton.click();
-    const result = await requestLoanPage.getLoanStatusMessage();
-    console.log(result);
-    await test.info().attach('Loan request result', {body: result, contentType: 'text/plain'});
-    return result;
+    return requestLoanPage.getLoanStatusMessage();
   });
 
   await test.step('Verify the loan details and expected status of ' + expectedStatus, async () => {
@@ -27,10 +24,10 @@ async function submitAndCheckLoan(requestLoanPage: RequestLoanPage, expectedStat
   });
 }
 
-test.describe('Request Loan', () => {
+test.describe('Login', () => {
   test.beforeEach(async ({loginPage, requestLoanPage}) => {
     await test.step('Log in and verify the account overview', async () => {
-      const {username, password} = users.validUser;
+      const {username, password} = getValidUser();
       await loginPage.navigate();
       await loginPage.login(username, password);
       await expect(loginPage.page).toHaveURL(/overview\.htm$/);
