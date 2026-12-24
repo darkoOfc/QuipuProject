@@ -79,12 +79,3 @@ The HTML report covers the most recent run. The private reporter keeps named ste
 ParaBank approved a loan amount of `.11111` with a down payment of `.0001`. Opening the new account returned HTTP 500. Accounts Overview, Transfer Funds, and Bill Pay also failed. Accounts Overview still failed after signing back in.
 
 The [bug report](bug_reports/QA%20Bug%20Report%20Loan%20Decimals.docx) includes reproduction steps and expected results. The original screen recording is kept private because it includes account activity and sign-in.
-
-## Continuous integration
-
-The [GitHub Actions workflow](.github/workflows/playwright.yml) runs on pushes and pull requests targeting `main` or `master`.
-
-- **Pull requests** install dependencies and check test discovery without secrets.
-- **Pushes** also install Chromium and register a customer. Once registration passes, the workflow runs the UI and API loan tests with `--no-deps` so the UI reuses the saved login. CI uses one worker and allows two retries per failed test.
-
-For live runs, add the ten registration settings and two API IDs from [.env.example](.env.example) as individual repository secrets under **Settings → Secrets and variables → Actions**.
