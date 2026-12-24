@@ -72,5 +72,3 @@ The [bug report](bug_reports/QA%20Bug%20Report%20Loan%20Decimals.docx) includes 
 ## Continuous integration
 
 In **Settings → Secrets and variables → Actions**, add the ten registration settings and two API IDs from [.env.example](.env.example) as individual repository secrets. CI generates a fresh login for each run.
-
-The [GitHub Actions workflow](.github/workflows/playwright.yml) checks test discovery on pull requests targeting `main` or `master` without passing secrets to the tests. On pushes to those branches, it runs registration before the loan tests with one worker and up to two retries. It does not upload traces or reports.
