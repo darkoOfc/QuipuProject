@@ -15,10 +15,5 @@
     "invalidUser": {
         "username": "invalidUser",
         "password": "invalidPassword"
-    },
-
-    "validUser": {
-        "username": "darkotest1",
-        "password": "darkotest1"
     }
 }
