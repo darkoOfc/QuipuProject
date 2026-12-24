@@ -24,7 +24,8 @@ async function submitAndCheckLoan(requestLoanPage: RequestLoanPage, expectedStat
   });
 }
 
-test.describe('Login', () => {
+test.describe('Request Loan', () => {
+  test.describe.configure({mode: 'default'});
   test.beforeEach(async ({loginPage, requestLoanPage}) => {
     await test.step('Log in and verify the account overview', async () => {
       const {username, password} = getValidUser();
@@ -49,12 +50,20 @@ test.describe('Login', () => {
     await submitAndCheckLoan(requestLoanPage, 'Approved');
   });
 
-  test('Request Loan from the previously created loan account that would be approved', async ({requestLoanPage}) => {
+  test('Request Loan from a different account that would be approved', async ({requestLoanPage}) => {
     await test.step('Enter the loan details and select a different account', async () => {
       await requestLoanPage.loanAmountInput.fill('1000');
       await requestLoanPage.downPaymentInput.fill('100');
+
       await expect(requestLoanPage.fromAccountDropdown).toHaveValue(/\d+/);
-    });
+      const accountIds = await requestLoanPage.getAccountIds();
+      const defaultId = await requestLoanPage.fromAccountDropdown.inputValue();
+      const accountId = accountIds.find(id => id !== defaultId);
+      if (!accountId) throw new Error('Switching accounts requires at least two accounts.');
+
+      await requestLoanPage.selectAccount(accountId);
+      await expect(requestLoanPage.fromAccountDropdown).toHaveValue(accountId);
+       });
     await submitAndCheckLoan(requestLoanPage, 'Approved');
   });
 

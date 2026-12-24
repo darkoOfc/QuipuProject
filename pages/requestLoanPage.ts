@@ -23,8 +23,14 @@ export class RequestLoanPage {
     return text.replace(/\t/g, ' ');
   }
 
+  async getAccountIds(): Promise<string[]> {
+    const options = this.fromAccountDropdown.locator('option:enabled:not([value=""])');
+    await options.first().waitFor({state: 'attached'});
+    return options.evaluateAll((items: HTMLOptionElement[]) => items.map(item => item.value));
+  }
+
   async selectAccount(accountId: string) {
-    await this.fromAccountDropdown.selectOption(accountId);
+  await this.fromAccountDropdown.selectOption({value: accountId});
   }
 
   async navigate() {
