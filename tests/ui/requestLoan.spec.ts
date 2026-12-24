@@ -49,10 +49,11 @@ test.describe('Login', () => {
     await submitAndCheckLoan(requestLoanPage, 'Approved');
   });
 
-  test('Request Loan with a different account from preselected that would be approved', async ({requestLoanPage}) => {
+  test('Request Loan from the previously created loan account that would be approved', async ({requestLoanPage}) => {
     await test.step('Enter the loan details and select a different account', async () => {
       await requestLoanPage.loanAmountInput.fill('1000');
       await requestLoanPage.downPaymentInput.fill('100');
+      await expect(requestLoanPage.fromAccountDropdown).toHaveValue(/\d+/);
     });
     await submitAndCheckLoan(requestLoanPage, 'Approved');
   });
